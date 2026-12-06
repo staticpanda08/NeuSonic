@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-gray-100 transition-colors duration-300 min-h-screen overflow-x-hidden relative;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Base Background Styles */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #000000; /* Fallback */
+  transition: background 0.5s ease;
+}
+
+/* Default Theme (Teal/Dual) */
+body[data-theme="default"]::before, body:not([data-theme])::before {
+  background: radial-gradient(circle at 0% 0%, #022f3b 0%, #010f13 35%, #000000 70%);
+}
+@media (min-width: 768px) {
+  body[data-theme="default"]::before, body:not([data-theme])::before {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(24, 73, 90, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(85, 65, 35, 0.35) 0%, transparent 40%),
+      #000000;
+  }
+}
+
+/* Hot Pink Theme */
+body[data-theme="pink"]::before {
+  background: radial-gradient(circle at 0% 0%, #3b021a 0%, #13010b 35%, #000000 70%);
+}
+@media (min-width: 768px) {
+  body[data-theme="pink"]::before {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(90, 24, 45, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(65, 35, 85, 0.35) 0%, transparent 40%),
+      #000000;
+  }
+}
+
+/* Sunset Orange Theme */
+body[data-theme="orange"]::before {
+  background: radial-gradient(circle at 0% 0%, #3b1c02 0%, #130b01 35%, #000000 70%);
+}
+@media (min-width: 768px) {
+  body[data-theme="orange"]::before {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(90, 45, 24, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(85, 20, 40, 0.35) 0%, transparent 40%),
+      #000000;
+  }
+}
+
+/* Ocean Green Theme */
+body[data-theme="ocean-green"]::before {
+  background: radial-gradient(circle at 0% 0%, #023b24 0%, #01130d 35%, #000000 70%);
+}
+@media (min-width: 768px) {
+  body[data-theme="ocean-green"]::before {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(24, 90, 50, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(20, 60, 85, 0.35) 0%, transparent 40%),
+      #000000;
+  }
+}
+
+/* Wine Red Theme */
+body[data-theme="wine-red"]::before {
+  background: radial-gradient(circle at 0% 0%, #3b0202 0%, #130101 35%, #000000 70%);
+}
+@media (min-width: 768px) {
+  body[data-theme="wine-red"]::before {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(90, 10, 10, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(85, 40, 20, 0.35) 0%, transparent 40%),
+      #000000;
+  }
+}
+
+/* Navy Blue Theme */
+body[data-theme="navy-blue"]::before {
+  background: radial-gradient(circle at 0% 0%, #021a3b 0%, #010a13 35%, #000000 70%);
+}
+@media (min-width: 768px) {
+  body[data-theme="navy-blue"]::before {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(24, 45, 90, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(50, 20, 85, 0.35) 0%, transparent 40%),
+      #000000;
+  }
+}
+
+/* Vinyl Mood Theme */
+body[data-theme="vinyl"]::before {
+  background: url('/vinyl-bg.png') center/cover no-repeat;
+  filter: brightness(0.25) blur(12px);
+  transform: scale(1.1); /* Prevent blur edges from showing */
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/5 shadow-lg rounded-2xl;
+  }
+}
+
+button,
+a,
+[role="button"],
+.glass-card,
+.cursor-pointer {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@keyframes neusonic-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.95;
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.neusonic-ripple-overlay {
+  position: fixed;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.neusonic-ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.16) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: neusonic-ripple 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbar for a cleaner mobile/PWA look */
+::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+    background: transparent;
+}
